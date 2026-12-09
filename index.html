@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rifas | Photographer</title>
+<meta name="claude:search" content="Portfolio website for a photographer named Rifas, covering weddings, portraits and landscapes. A fixed 3D Three.js scene flies the camera through floating photo frames as you scroll, with GSAP scroll animations. Dark gallery look, like a cinematic photo portfolio or showreel site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1112;--ink:#ecebe6;--mute:#9aa09c;--line:rgba(236,235,230,.18);--glow:#9cc3b8;
+--display:'Syne','Helvetica Neue',Arial,sans-serif;--body:'Manrope','Helvetica Neue',Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:auto}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.6;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 22px) 5vw 22px;mix-blend-mode:difference}
+nav a{color:#fff;text-decoration:none;font-size:.95rem;margin-left:28px;cursor:pointer}
+nav .logo{font-family:var(--display);font-weight:800;font-size:1.15rem;margin:0}
+section{position:relative;z-index:2;padding:0 5vw}
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,21vw,19rem);line-height:.82;margin:0;letter-spacing:-.04em;display:flex}
+.hero h1 span{display:inline-block;will-change:transform}
+.hero p{max-width:30ch;margin:28px 0 0;color:var(--mute);font-size:1.05rem}
+.cue{position:absolute;right:5vw;bottom:9vh;width:1px;height:90px;background:var(--line);overflow:hidden}
+.cue i{display:block;width:1px;height:40px;background:var(--ink);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(-40px)}100%{transform:translateY(90px)}}
+.about{height:100vh;display:flex;align-items:center}
+.about p{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,4.2vw,3.6rem);line-height:1.12;max-width:20ch;margin:0;letter-spacing:-.02em;text-shadow:0 2px 30px var(--bg)}
+.about small{display:block;margin-top:22px;max-width:44ch;color:var(--mute);font-size:1rem;font-family:var(--body);font-weight:300;letter-spacing:0;text-shadow:none}
+.work{height:400vh}
+.cap{position:fixed;left:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 5vh);z-index:3;opacity:0;pointer-events:none}
+.cap b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,3rem);line-height:1;letter-spacing:-.02em}
+.cap span{color:var(--mute);font-size:.95rem}
+.contact{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(to bottom,transparent,rgba(14,17,18,.88) 40%)}
+.contact h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,8vw,7rem);line-height:.95;margin:0 0 32px;letter-spacing:-.03em}
+.btn{display:inline-block;padding:16px 34px;border:1px solid var(--ink);border-radius:60px;color:var(--ink);text-decoration:none;font-weight:600;transition:background .3s,color .3s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+footer{position:relative;z-index:2;padding:26px 5vw calc(env(safe-area-inset-bottom,0px) + 26px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:.9rem}
+footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.wed,.bio{background:var(--bg);padding-top:16vh;padding-bottom:16vh}
+.split{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;align-items:start}
+.split h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,6rem);line-height:.95;margin:0;letter-spacing:-.03em}
+.lead{font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.5;margin:0 0 36px;max-width:40ch}
+.bio p{color:var(--mute);max-width:52ch;margin:0 0 18px}
+.bio .lead{color:var(--ink)}
+.wlist{list-style:none;margin:0 0 40px;padding:0;border-top:1px solid var(--line)}
+.wlist li{padding:22px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.wlist b{font-family:var(--display);font-weight:600;font-size:1.3rem}
+.wlist span{color:var(--mute)}
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:32px}}
+@media (max-width:640px){nav a:not(.logo){margin-left:16px}}
+@media (prefers-reduced-motion:reduce){.cue i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><a class="logo" data-go="top">Rifas</a><div><a data-go="about">About</a><a data-go="work">Work</a><a data-go="weddings">Weddings</a><a data-go="contact">Contact</a></div></nav>
+
+<section class="hero" id="top">
+  <h1 aria-label="Rifas"></h1>
+  <p class="intro">Photographer. Light, weather and the quiet minute before something happens.</p>
+  <div class="cue"><i></i></div>
+</section>
+
+<section class="about" id="about">
+  <p class="rv">I photograph places while they are still deciding what to become.<small>Landscapes, streets and portraits, shot on location and edited by hand. Scroll to walk through a few frames.</small></p>
+</section>
+
+<section class="work" id="work"></section>
+
+<div class="cap" id="cap"><b id="capT">Golden Hour</b><span id="capN">1 of 8</span></div>
+
+<section class="wed" id="weddings">
+  <div class="split">
+    <h2 class="rv">Wedding photography</h2>
+    <div>
+      <p class="lead rv">A wedding is a long day made of very short moments. Rifas stays close and stays quiet, and photographs the ones you’ll want back: the nervous laugh, the pause before the vows, the dance floor at midnight.</p>
+      <ul class="wlist">
+        <li class="rv"><b>Full-day coverage</b><span>From getting ready to the last dance, in a natural, unposed style.</span></li>
+        <li class="rv"><b>Engagement and pre-wedding shoots</b><span>A relaxed session on location, so you’re comfortable before the big day.</span></li>
+        <li class="rv"><b>Albums and prints</b><span>Hand-edited galleries, printed albums and framed pieces.</span></li>
+      </ul>
+      <a class="btn rv" href="mailto:?subject=Wedding%20photography%20with%20Rifas">Ask about your date</a>
+    </div>
+  </div>
+</section>
+
+<section class="bio" id="bio">
+  <div class="split">
+    <h2 class="rv">About Rifas</h2>
+    <div>
+      <p class="lead rv">Rifas is a photographer who works on location in natural light, whether the subject is a wedding, a portrait or a long walk through a landscape.</p>
+      <p class="rv">Every frame is edited by hand, with colour that stays true to the day. Clients receive a finished gallery, chosen and graded with care, not a folder of leftovers.</p>
+      <p class="rv">Weddings, couples, families and travel are all welcome. Get in touch with the date and the place, and Rifas will take it from there.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="rv">Have a shoot<br>in mind?</h2>
+  <a class="btn rv" href="mailto:?subject=Photo%20shoot%20with%20Rifas">Book Rifas</a>
+</section>
+
+<footer>
+  <span>© 2026 Rifas. All rights reserved.</span>
+  <span>Website by <a href="https://mortifer-inferno.github.io/Portfolio" target="_blank" rel="noopener">MORTIFER</a></span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TITLES=["Golden Hour","Vows at Dusk","Backwaters","First Dance","Salt and Stone","The Ring","Last Light","Night Bloom"];
+const PAL=[["#1c2b4a","#ff7a59","#f7c873"],["#27343a","#7fa3a0","#e6e1d3"],["#0f3b34","#5fae8c","#f2e8a8"],["#1a0f2e","#e0428a","#47e0e8"],["#3a3a3a","#c9b79c","#ffffff"],["#16263a","#6d8fb5","#f0c79a"],["#2b1220","#d9534f","#ffb86b"],["#06141f","#2b6c8a","#c6f2ff"]];
+
+// headline letters
+const h1=document.querySelector('.hero h1');
+"RIFAS".split('').forEach(c=>{const s=document.createElement('span');s.textContent=c;h1.appendChild(s)});
+
+// procedural placeholder photos
+function tex(i){
+  const c=document.createElement('canvas');c.width=512;c.height=640;const x=c.getContext('2d');const p=PAL[i];
+  let g=x.createLinearGradient(0,0,0,640);g.addColorStop(0,p[0]);g.addColorStop(.65,p[1]);g.addColorStop(1,p[2]);x.fillStyle=g;x.fillRect(0,0,512,640);
+  x.fillStyle=p[2];x.globalAlpha=.9;x.beginPath();x.arc(120+i*45%300,230,48+i*3,0,7);x.fill();x.globalAlpha=1;
+  for(let l=0;l<5;l++){
+    x.fillStyle=`rgba(8,12,16,${.25+l*.17})`;x.beginPath();x.moveTo(0,640);
+    for(let px=0;px<=512;px+=8){x.lineTo(px,330+l*55+Math.sin(px*.012*(l+1)+i*1.7+l)*38+Math.sin(px*.05+i)*8)}
+    x.lineTo(512,640);x.fill();
+  }
+  for(let n=0;n<4000;n++){x.fillStyle=`rgba(255,255,255,${Math.random()*.07})`;x.fillRect(Math.random()*512,Math.random()*640,1.5,1.5)}
+  const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;
+}
+
+// scene
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0e1112);scene.fog=new THREE.Fog(0x0e1112,6,34);
+const cam=new THREE.PerspectiveCamera(55,1,.1,100);
+const N=8,GAP=7,frames=[];
+for(let i=0;i<N;i++){
+  const g=new THREE.Group();
+  const photo=new THREE.Mesh(new THREE.PlaneGeometry(3,3.75),new THREE.MeshBasicMaterial({map:tex(i)}));
+  const frame=new THREE.Mesh(new THREE.PlaneGeometry(3.14,3.89),new THREE.MeshBasicMaterial({color:0xece9e0}));
+  frame.position.z=-.02;g.add(frame,photo);
+  g.userData={side:i%2?1:-1,base:-5-i*GAP,ph:i*1.3};
+  scene.add(g);frames.push(g);
+}
+const pg=new THREE.BufferGeometry(),pos=[];
+for(let i=0;i<700;i++)pos.push((Math.random()-.5)*26,(Math.random()-.5)*14,8-Math.random()*70);
+pg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+scene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xcfe6df,size:.05,transparent:true,opacity:.55})));
+
+let spread=1,prog=0,mx=0,my=0,aspect=1;
+function resize(){
+  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix();
+  spread=aspect<1?.5:1;const s=aspect<1?.8:1;
+  frames.forEach(f=>{f.scale.setScalar(s);f.position.x=f.userData.side*2.5*spread;f.rotation.y=-f.userData.side*.3});
+}
+addEventListener('resize',resize);resize();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+
+ScrollTrigger.create({trigger:'.work',start:'top 70%',end:'bottom 30%',scrub:1,onUpdate:s=>{prog=s.progress}});
+
+const clock=new THREE.Clock();let camZ=10;
+function loop(){
+  const t=clock.getElapsedTime();
+  const target=10-prog*58;camZ+=(target-camZ)*.1;
+  cam.position.z=camZ;
+  cam.position.x+=((mx*1.2+Math.sin(prog*Math.PI*3)*.8)-cam.position.x)*.05;
+  cam.position.y+=((-my*.8)-cam.position.y)*.05;
+  cam.rotation.z=Math.sin(prog*Math.PI*2)*.05;
+  cam.rotation.y=-mx*.08;
+  frames.forEach(f=>{const u=f.userData;f.position.z=u.base;f.position.y=Math.sin(t*.6+u.ph)*.18;f.rotation.x=Math.sin(t*.4+u.ph)*.03});
+  renderer.render(scene,cam);requestAnimationFrame(loop);
+}
+loop();
+
+// intro and scroll animations
+if(!reduce){
+  gsap.from('.hero h1 span',{yPercent:110,rotateX:-60,opacity:0,duration:1.4,ease:'expo.out',stagger:.09});
+  gsap.from('.intro',{opacity:0,y:20,duration:1,delay:.9});
+  gsap.to('.hero h1',{scale:1.25,opacity:0,transformOrigin:'left bottom',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.utils.toArray('.rv').forEach(el=>gsap.from(el,{y:60,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 80%'}}));
+}
+// gallery caption
+const cap=document.getElementById('cap'),capT=document.getElementById('capT'),capN=document.getElementById('capN');
+ScrollTrigger.create({trigger:'.work',start:'top 60%',end:'bottom 40%',onToggle:s=>gsap.to(cap,{opacity:s.isActive?1:0,duration:.5})});
+let cur=-1;
+gsap.ticker.add(()=>{
+  let best=0,bd=1e9;frames.forEach((f,i)=>{const d=Math.abs(f.userData.base-(camZ-6));if(d<bd){bd=d;best=i}});
+  if(best!==cur){cur=best;capT.textContent=TITLES[best];capN.textContent=(best+1)+' of '+N}
+});
+// nav
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{
+  const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth'});
+}));
+</script>
+</body>
+</html>
