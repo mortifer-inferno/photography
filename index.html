@@ -21,21 +21,21 @@ nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:s
 nav a{color:#fff;text-decoration:none;font-size:.95rem;margin-left:28px;cursor:pointer}
 nav .logo{font-family:var(--display);font-weight:800;font-size:1.15rem;margin:0}
 section{position:relative;z-index:2;padding:0 5vw}
-.hero{height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,21vw,19rem);line-height:.82;margin:0;letter-spacing:-.04em;display:flex}
 .hero h1 span{display:inline-block;will-change:transform}
 .hero p{max-width:30ch;margin:28px 0 0;color:var(--mute);font-size:1.05rem}
 .cue{position:absolute;right:5vw;bottom:9vh;width:1px;height:90px;background:var(--line);overflow:hidden}
 .cue i{display:block;width:1px;height:40px;background:var(--ink);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(-40px)}100%{transform:translateY(90px)}}
-.about{height:100vh;display:flex;align-items:center}
+.about{min-height:100vh;min-height:100svh;padding-top:14vh;padding-bottom:10vh;display:flex;align-items:center}
 .about p{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,4.2vw,3.6rem);line-height:1.12;max-width:20ch;margin:0;letter-spacing:-.02em;text-shadow:0 2px 30px var(--bg)}
 .about small{display:block;margin-top:22px;max-width:44ch;color:var(--mute);font-size:1rem;font-family:var(--body);font-weight:300;letter-spacing:0;text-shadow:none}
 .work{height:400vh}
 .cap{position:fixed;left:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 5vh);z-index:3;opacity:0;pointer-events:none}
 .cap b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,3rem);line-height:1;letter-spacing:-.02em}
 .cap span{color:var(--mute);font-size:.95rem}
-.contact{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(to bottom,transparent,rgba(14,17,18,.88) 40%)}
+.contact{min-height:100vh;min-height:100svh;padding-top:14vh;padding-bottom:10vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(to bottom,transparent,rgba(14,17,18,.88) 40%)}
 .contact h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,8vw,7rem);line-height:.95;margin:0 0 32px;letter-spacing:-.03em}
 .btn{display:inline-block;padding:16px 34px;border:1px solid var(--ink);border-radius:60px;color:var(--ink);text-decoration:none;font-weight:600;transition:background .3s,color .3s}
 .btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);outline:none}
@@ -53,7 +53,7 @@ footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .wlist b{font-family:var(--display);font-weight:600;font-size:1.3rem}
 .wlist span{color:var(--mute)}
 @media (max-width:760px){.split{grid-template-columns:1fr;gap:32px}}
-@media (max-width:640px){nav a:not(.logo){margin-left:16px}}
+@media (max-width:640px){nav{padding-left:18px;padding-right:18px}nav a{font-size:.8rem;margin-left:12px}nav a.logo{font-size:1rem;margin:0}section,footer{padding-left:18px;padding-right:18px}.cue{right:18px}.cap{left:18px}.hero p{font-size:.95rem}.btn{padding:14px 26px}}
 @media (prefers-reduced-motion:reduce){.cue i{animation:none}}
 </style>
 </head>
@@ -153,6 +153,31 @@ for(let i=0;i<N;i++){
   g.userData={side:i%2?1:-1,base:-5-i*GAP,ph:i*1.3};
   scene.add(g);frames.push(g);
 }
+const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
+frames.forEach((g,i)=>{loader.load('https://picsum.photos/seed/rifas'+(i+7)+'/600/750',t=>{t.anisotropy=4;const m=g.children[1].material;m.map=t;m.needsUpdate=true},undefined,()=>{})});
+// 3D camera figure
+const rig=new THREE.Group(),MT=(c,r,m,e)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e||0x000000});
+const add=(geo,mat,x,y,z,rx)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(rx)m.rotation.x=rx;rig.add(m);return m};
+const dark=MT(0x15171a,.55,.35),metal=MT(0xc2c6c8,.25,.9),rubber=MT(0x0a0b0c,.9,.1),R=Math.PI/2;
+add(new THREE.BoxGeometry(3,1.9,1.2),dark,0,0,0);
+add(new THREE.BoxGeometry(3.04,.42,1.24),metal,0,.85,0);
+add(new THREE.BoxGeometry(.95,.42,.62),dark,0,1.27,-.15);
+add(new THREE.BoxGeometry(.8,1.7,.42),rubber,-1.05,-.05,.7);
+add(new THREE.BoxGeometry(.55,.14,.3),MT(0xe9e4d8,.4,.2),-1,1.13,.1);
+add(new THREE.CylinderGeometry(.22,.22,.14,32),metal,.75,1.13,.1);
+add(new THREE.CylinderGeometry(.13,.13,.14,24),MT(0xd9534f,.4,.3),1.25,1.13,.2);
+add(new THREE.CylinderGeometry(.82,.82,.28,48),metal,0,0,.72,R);
+add(new THREE.CylinderGeometry(.66,.66,1.1,48),dark,0,0,1.35,R);
+add(new THREE.CylinderGeometry(.7,.7,.22,48),metal,0,0,1.15,R);
+add(new THREE.CylinderGeometry(.7,.7,.2,48),rubber,0,0,1.6,R);
+add(new THREE.TorusGeometry(.56,.04,16,48),metal,0,0,1.92);
+add(new THREE.CylinderGeometry(.5,.5,.06,48),MT(0x0a1a22,.05,1,0x1d4a5a),0,0,1.9,R);
+rig.position.set(0,0,3);scene.add(rig);
+scene.add(new THREE.AmbientLight(0xffffff,.55));
+const dl=new THREE.DirectionalLight(0xffffff,1.2);dl.position.set(3,5,6);scene.add(dl);
+const rl=new THREE.PointLight(0x9cc3b8,1.4,30);rl.position.set(-5,2,0);scene.add(rl);
+let rigX=2.7,rigY=.9,rigK=.75;
+const intro={v:reduce?1:0};if(!reduce)gsap.to(intro,{v:1,duration:1.4,delay:.4,ease:'back.out(1.6)'});
 const pg=new THREE.BufferGeometry(),pos=[];
 for(let i=0;i<700;i++)pos.push((Math.random()-.5)*26,(Math.random()-.5)*14,8-Math.random()*70);
 pg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
@@ -160,9 +185,11 @@ scene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xcfe6df,size:.05,
 
 let spread=1,prog=0,mx=0,my=0,aspect=1;
 function resize(){
-  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix();
-  spread=aspect<1?.5:1;const s=aspect<1?.8:1;
-  frames.forEach(f=>{f.scale.setScalar(s);f.position.x=f.userData.side*2.5*spread;f.rotation.y=-f.userData.side*.3});
+  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);aspect=w/h;
+  const portrait=aspect<1;cam.aspect=aspect;cam.fov=portrait?72:55;cam.updateProjectionMatrix();
+  spread=portrait?.55:1;const s=portrait?.62:1;
+  frames.forEach(f=>{f.scale.setScalar(s);f.position.x=f.userData.side*2.5*spread;f.rotation.y=-f.userData.side*(portrait?.15:.3)});
+  rigX=portrait?0:2.7;rigY=portrait?2.1:.9;rigK=portrait?.5:.75;
 }
 addEventListener('resize',resize);resize();
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
@@ -174,10 +201,14 @@ function loop(){
   const t=clock.getElapsedTime();
   const target=10-prog*58;camZ+=(target-camZ)*.1;
   cam.position.z=camZ;
-  cam.position.x+=((mx*1.2+Math.sin(prog*Math.PI*3)*.8)-cam.position.x)*.05;
+  cam.position.x+=(((mx*1.2+Math.sin(prog*Math.PI*3)*.8)*(aspect<1?.25:1))-cam.position.x)*.05;
   cam.position.y+=((-my*.8)-cam.position.y)*.05;
   cam.rotation.z=Math.sin(prog*Math.PI*2)*.05;
   cam.rotation.y=-mx*.08;
+  rig.visible=prog<.45;
+  rig.position.x=rigX+prog*14;rig.position.y=rigY+Math.sin(t*.9)*.12;
+  rig.rotation.y=-.55+mx*.7+Math.sin(t*.5)*.15+prog*6;rig.rotation.x=.12+my*.3;
+  rig.scale.setScalar(Math.max(rigK*intro.v,.001));
   frames.forEach(f=>{const u=f.userData;f.position.z=u.base;f.position.y=Math.sin(t*.6+u.ph)*.18;f.rotation.x=Math.sin(t*.4+u.ph)*.03});
   renderer.render(scene,cam);requestAnimationFrame(loop);
 }
