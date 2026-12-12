@@ -22,7 +22,7 @@ nav a{color:#fff;text-decoration:none;font-size:.95rem;margin-left:28px;cursor:p
 nav .logo{font-family:var(--display);font-weight:800;font-size:1.15rem;margin:0}
 section{position:relative;z-index:2;padding:0 5vw}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,21vw,26rem);line-height:.82;margin:0;letter-spacing:-.04em;display:flex}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3.5rem,min(16vw,32vh),24rem);line-height:.82;margin:0;letter-spacing:-.04em;display:flex}
 .hero h1 span{display:inline-block;will-change:transform}
 .hero p{max-width:30ch;margin:28px 0 0;color:var(--mute);font-size:1.05rem}
 .cue{position:absolute;right:5vw;bottom:9vh;width:1px;height:90px;background:var(--line);overflow:hidden}
@@ -36,7 +36,7 @@ section{position:relative;z-index:2;padding:0 5vw}
 .cap b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,3rem);line-height:1;letter-spacing:-.02em}
 .cap span{color:var(--mute);font-size:.95rem}
 .contact{min-height:100vh;min-height:100svh;padding-top:14vh;padding-bottom:10vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(to bottom,transparent,rgba(14,17,18,.88) 40%)}
-.contact h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,8vw,7rem);line-height:.95;margin:0 0 32px;letter-spacing:-.03em}
+.contact h2{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,7.5vw,7rem);line-height:.95;margin:0 0 32px;letter-spacing:-.03em}
 .btn{display:inline-block;padding:16px 34px;border:1px solid var(--ink);border-radius:60px;color:var(--ink);text-decoration:none;font-weight:600;transition:background .3s,color .3s}
 .btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);outline:none}
 footer{position:relative;z-index:2;padding:26px 5vw calc(env(safe-area-inset-bottom,0px) + 26px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:.9rem}
@@ -44,7 +44,7 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .bio{background:var(--bg);padding-top:16vh;padding-bottom:16vh}
 .split{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;align-items:start;max-width:1500px;margin:0 auto}
-.split h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,6rem);line-height:.95;margin:0;letter-spacing:-.03em}
+.split h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,7vw,6rem);line-height:.95;margin:0;letter-spacing:-.03em}
 .lead{font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.5;margin:0 0 36px;max-width:40ch}
 .bio p{color:var(--mute);max-width:52ch;margin:0 0 18px}
 .bio .lead{color:var(--ink)}
@@ -54,21 +54,59 @@ footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .wlist span{color:var(--mute)}
 .wed{background:linear-gradient(to bottom,transparent,var(--bg) 22vh);padding-top:28vh;padding-bottom:14vh}
 .wwrap{max-width:1500px;margin:0 auto}
-.wt{font-family:var(--display);font-weight:800;font-size:clamp(3rem,10vw,9rem);line-height:.9;margin:0 0 28px;letter-spacing:-.04em}
+.wt{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,8.5vw,7rem);line-height:.95;margin:0 0 28px;overflow-wrap:anywhere;letter-spacing:-.04em}
 .wed .lead{max-width:46ch;color:var(--ink);margin:0}
-.wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin:9vh 0}
-.wc{margin:0}
-.wc:nth-child(2){margin-top:9vh}
-.wc canvas{width:100%;height:auto;aspect-ratio:4/5;display:block;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.wc figcaption{margin-top:14px;font-family:var(--display);font-weight:600;font-size:1.1rem}
-.wcols{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;border-top:0}
+.wcols{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;border-top:0;margin-top:9vh}
 .wcols li{border-top:1px solid var(--line);border-bottom:0}
-@media (max-width:760px){.split{grid-template-columns:1fr;gap:32px}.wcards,.wcols{grid-template-columns:1fr}.wc:nth-child(2){margin-top:0}}
+@media (max-width:1000px){.wcols{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--line)}}
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:32px}}
 @media (max-width:640px){nav{padding-left:18px;padding-right:18px}nav a{font-size:.8rem;margin-left:12px}nav a.logo{font-size:1rem;margin:0}section,footer{padding-left:18px;padding-right:18px}.cue{right:18px}.cap{left:18px}.hero p{font-size:.95rem}.btn{padding:14px 26px}}
-@media (prefers-reduced-motion:reduce){.cue i{animation:none}}
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color:var(--ink);animation:lfail 0s 9s forwards}
+@keyframes lfail{to{visibility:hidden}}
+.lp{position:absolute;left:0;right:0;height:50%;background:var(--bg)}
+.lp.top{top:0}.lp.bot{bottom:0}
+.lcore{position:relative;z-index:2;display:grid;justify-items:center;gap:26px}
+.lwrap{position:relative;padding:18px}
+.lens{display:block;width:min(46vw,220px);height:auto;fill:none;stroke:var(--ink);stroke-width:1.2}
+.lens .r1{stroke-dasharray:6 10;transform-origin:100px 100px;animation:lspin 8s linear infinite}
+.lens .r2{opacity:.5}
+.lens .dot{fill:var(--glow);stroke:none}
+#hex{stroke:var(--glow);stroke-width:2}
+@keyframes lspin{to{transform:rotate(360deg)}}
+.af{position:absolute;inset:0;animation:afp 1s ease-in-out infinite}
+.af i{position:absolute;width:20px;height:20px;border:0 solid var(--ink);transition:border-color .3s}
+.af i:nth-child(1){top:0;left:0;border-top-width:2px;border-left-width:2px}
+.af i:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px}
+.af i:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
+.af i:nth-child(4){bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
+@keyframes afp{50%{transform:scale(1.08)}}
+.af.lock{animation:none}.af.lock i{border-color:var(--glow)}
+.lread{display:flex;gap:14px;align-items:baseline;font-family:var(--display)}
+.lread span{color:var(--mute);font-size:.95rem}
+.lread b{font-weight:800;font-size:1.6rem;min-width:3ch;text-align:right}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:3;pointer-events:none}
+#pop{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+@media (prefers-reduced-motion:reduce){.cue i,.lens .r1,.af{animation:none}}
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-label="Loading">
+  <div class="lp top"></div><div class="lp bot"></div>
+  <div class="lcore">
+    <div class="lwrap">
+      <svg viewBox="0 0 200 200" class="lens" aria-hidden="true">
+        <circle class="r1" cx="100" cy="100" r="92"/>
+        <circle class="r2" cx="100" cy="100" r="78"/>
+        <polygon id="hex" points="100,52 141.6,76 141.6,124 100,148 58.4,124 58.4,76"/>
+        <circle class="dot" cx="100" cy="100" r="6"/>
+      </svg>
+      <div class="af"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="lread"><span id="lt">Focusing</span><b id="lpct">0</b></div>
+  </div>
+  <div id="flash"></div>
+</div>
+<div id="pop" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <nav><a class="logo" data-go="top">Rifas</a><div><a data-go="about">About</a><a data-go="work">Work</a><a data-go="weddings">Weddings</a><a data-go="contact">Contact</a></div></nav>
 
@@ -90,11 +128,6 @@ footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
   <div class="wwrap">
     <h2 class="rv wt">Wedding<br>photography</h2>
     <p class="lead rv">A wedding is a long day made of very short moments. Rifas stays close and stays quiet, and photographs the ones you’ll want back: the nervous laugh, the pause before the vows, the dance floor at midnight.</p>
-    <div class="wcards">
-      <figure class="wc"><canvas data-i="1" width="512" height="640"></canvas><figcaption>Vows at Dusk</figcaption></figure>
-      <figure class="wc"><canvas data-i="3" width="512" height="640"></canvas><figcaption>First Dance</figcaption></figure>
-      <figure class="wc"><canvas data-i="5" width="512" height="640"></canvas><figcaption>The Ring</figcaption></figure>
-    </div>
     <ul class="wlist wcols">
       <li class="rv"><b>Full-day coverage</b><span>From getting ready to the last dance, in a natural, unposed style.</span></li>
       <li class="rv"><b>Engagement and pre-wedding shoots</b><span>A relaxed session on location, so you’re comfortable before the big day.</span></li>
@@ -131,6 +164,21 @@ footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// camera-style loader: focus, aperture, flash, shutter opens
+const LD=document.getElementById('loader');
+if(reduce){LD.remove()}else{
+  const de=document.documentElement,pct=document.getElementById('lpct'),lt=document.getElementById('lt'),af=document.querySelector('.af'),lp={v:0};
+  de.style.overflow='hidden';scrollTo(0,0);gsap.set('#hex',{svgOrigin:'100 100'});
+  gsap.timeline({onComplete:()=>{LD.remove();de.style.overflow='';ScrollTrigger.refresh()}})
+    .to(lp,{v:100,duration:1.8,ease:'power2.inOut',onUpdate:()=>{pct.textContent=Math.round(lp.v)}},0)
+    .to('#hex',{scale:.35,duration:.6,yoyo:true,repeat:3,ease:'sine.inOut'},0)
+    .add(()=>{lt.textContent='Locked';af.classList.add('lock')},2.4)
+    .to('#flash',{opacity:1,duration:.08},2.7)
+    .to('#flash',{opacity:0,duration:.5},2.78)
+    .to('.lcore',{opacity:0,duration:.3},2.78)
+    .to('.lp.top',{yPercent:-100,duration:.9,ease:'expo.inOut'},2.78)
+    .to('.lp.bot',{yPercent:100,duration:.9,ease:'expo.inOut'},2.78);
+}
 const TITLES=["Golden Hour","Vows at Dusk","Backwaters","First Dance","Salt and Stone","The Ring","Last Light","Night Bloom"];
 const PAL=[["#1c2b4a","#ff7a59","#f7c873"],["#27343a","#7fa3a0","#e6e1d3"],["#0f3b34","#5fae8c","#f2e8a8"],["#1a0f2e","#e0428a","#47e0e8"],["#3a3a3a","#c9b79c","#ffffff"],["#16263a","#6d8fb5","#f0c79a"],["#2b1220","#d9534f","#ffb86b"],["#06141f","#2b6c8a","#c6f2ff"]];
 
@@ -169,29 +217,80 @@ for(let i=0;i<N;i++){
 }
 const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
 frames.forEach((g,i)=>{loader.load('https://picsum.photos/seed/rifas'+(i+7)+'/600/750',t=>{t.anisotropy=4;const m=g.children[1].material;m.map=t;m.needsUpdate=true},undefined,()=>{})});
-// 3D camera figure
-const rig=new THREE.Group(),MT=(c,r,m,e)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e||0x000000});
-const add=(geo,mat,x,y,z,rx)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(rx)m.rotation.x=rx;rig.add(m);return m};
-const dark=MT(0x15171a,.55,.35),metal=MT(0xc2c6c8,.25,.9),rubber=MT(0x0a0b0c,.9,.1),R=Math.PI/2;
-add(new THREE.BoxGeometry(3,1.9,1.2),dark,0,0,0);
-add(new THREE.BoxGeometry(3.04,.42,1.24),metal,0,.85,0);
-add(new THREE.BoxGeometry(.95,.42,.62),dark,0,1.27,-.15);
-add(new THREE.BoxGeometry(.8,1.7,.42),rubber,-1.05,-.05,.7);
-add(new THREE.BoxGeometry(.55,.14,.3),MT(0xe9e4d8,.4,.2),-1,1.13,.1);
-add(new THREE.CylinderGeometry(.22,.22,.14,32),metal,.75,1.13,.1);
-add(new THREE.CylinderGeometry(.13,.13,.14,24),MT(0xd9534f,.4,.3),1.25,1.13,.2);
-add(new THREE.CylinderGeometry(.82,.82,.28,48),metal,0,0,.72,R);
-add(new THREE.CylinderGeometry(.66,.66,1.1,48),dark,0,0,1.35,R);
-add(new THREE.CylinderGeometry(.7,.7,.22,48),metal,0,0,1.15,R);
-add(new THREE.CylinderGeometry(.7,.7,.2,48),rubber,0,0,1.6,R);
-add(new THREE.TorusGeometry(.56,.04,16,48),metal,0,0,1.92);
-add(new THREE.CylinderGeometry(.5,.5,.06,48),MT(0x0a1a22,.05,1,0x1d4a5a),0,0,1.9,R);
+// 3D camera figure (DSLR)
+const rig=new THREE.Group(),PI=Math.PI;
+function rbox(w,h,d,r,bv){const W=w-2*bv,H=h-2*bv,x=-W/2,y=-H/2,s=new THREE.Shape();
+  s.moveTo(x+r,y);s.lineTo(x+W-r,y);s.quadraticCurveTo(x+W,y,x+W,y+r);s.lineTo(x+W,y+H-r);s.quadraticCurveTo(x+W,y+H,x+W-r,y+H);s.lineTo(x+r,y+H);s.quadraticCurveTo(x,y+H,x,y+H-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+  const D=d-2*bv,g=new THREE.ExtrudeGeometry(s,{depth:D,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:4,curveSegments:10});g.translate(0,0,-D/2);return g}
+function prism(){const s=new THREE.Shape();[[.55,0],[.5,.3],[.25,.6],[-.2,.6],[-.5,.28],[-.5,0]].forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));
+  const g=new THREE.ExtrudeGeometry(s,{depth:.9,bevelEnabled:true,bevelThickness:.05,bevelSize:.04,bevelSegments:3});g.translate(0,0,-.45);g.rotateY(PI/2);return g}
+function ctex(w,h,fn,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t}
+const leather=ctex(128,128,(x,w,h)=>{x.fillStyle='#808080';x.fillRect(0,0,w,h);for(let i=0;i<1600;i++){const g=(Math.random()*90+80)|0;x.fillStyle='rgb('+g+','+g+','+g+')';x.beginPath();x.arc(Math.random()*w,Math.random()*h,1.2+Math.random()*1.4,0,7);x.fill()}},6,6);
+const knurl=ctex(64,8,(x,w,h)=>{for(let i=0;i<w;i+=4){x.fillStyle='#fff';x.fillRect(i,0,2,h);x.fillStyle='#222';x.fillRect(i+2,0,2,h)}},36,1);
+const lcdT=ctex(128,64,(x,w,h)=>{x.fillStyle='#a9b3a4';x.fillRect(0,0,w,h);x.fillStyle='#2a302a';x.font='bold 22px monospace';x.fillText('1/250 F2.8',8,28);x.font='16px monospace';x.fillText('ISO 100  [24]',8,52)},1,1);
+// studio reflections so the metal and glass look real
+const pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene();
+es.add(new THREE.Mesh(new THREE.SphereGeometry(40,32,16),new THREE.MeshBasicMaterial({color:0x0b0e10,side:THREE.BackSide})));
+[[0,26,10,16,10,5,0xffffff],[-30,8,14,10,18,3,0xcfe6df],[30,4,16,10,18,2.5,0xffe3c4],[0,-12,25,24,4,1,0x8899aa]].forEach(a=>{const m=new THREE.MeshBasicMaterial({color:new THREE.Color(a[6]).multiplyScalar(a[5]),side:THREE.DoubleSide}),p=new THREE.Mesh(new THREE.PlaneGeometry(a[3],a[4]),m);p.position.set(a[0],a[1],a[2]);p.lookAt(0,0,0);es.add(p)});
+scene.environment=pm.fromScene(es,.02).texture;pm.dispose();
+const S=(o)=>new THREE.MeshStandardMaterial(o);
+const bodyM=S({color:0x17191b,roughness:.62,metalness:.2,bumpMap:leather,bumpScale:.5}),
+  topM=S({color:0x202326,roughness:.42,metalness:.55}),
+  gripM=S({color:0x0e0f10,roughness:.8,metalness:.05,bumpMap:leather,bumpScale:1.2}),
+  metalM=S({color:0xb8bcc0,roughness:.28,metalness:1}),
+  lensM=S({color:0x101214,roughness:.5,metalness:.35}),
+  rubM=S({color:0x0c0d0e,roughness:.85,metalness:0,bumpMap:knurl,bumpScale:1.4}),
+  redM=S({color:0xb32323,roughness:.4,metalness:.5}),
+  glassM=new THREE.MeshPhysicalMaterial({color:0x0b1418,metalness:.1,roughness:.02,clearcoat:1,clearcoatRoughness:.02,transparent:true,opacity:.55,envMapIntensity:1.6});
+const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);rig.add(o);return o};
+const cyl=(r1,r2,len,z,m,x,y)=>{const o=add(new THREE.CylinderGeometry(r1,r2,len,96),m,x||0,y||0,z);o.rotation.x=PI/2;return o};
+// body, top cover, prism, grip
+add(rbox(3,1.9,1.1,.2,.1),bodyM,0,0,0);
+add(rbox(3.02,.4,1.12,.1,.05),topM,0,1.05,0);
+add(prism(),topM,0,1.22,0);
+add(new THREE.BoxGeometry(.5,.04,.35),metalM,0,1.84,0);
+add(rbox(.9,1.75,.6,.25,.1),gripM,-1.05,-.1,.6);
+add(rbox(.55,.3,.2,.08,.04),rubM,0,1.45,-.66);
+// top controls
+add(new THREE.CylinderGeometry(.3,.3,.2,64),rubM,-.95,1.35,-.2);
+add(new THREE.CylinderGeometry(.13,.13,.1,32),metalM,-1.05,1.3,.5);
+const lcd=add(new THREE.PlaneGeometry(.8,.4),S({map:lcdT,roughness:.2,metalness:0}),1,1.252,.1);lcd.rotation.x=-PI/2;
+add(rbox(.16,.3,.2,.05,.03),metalM,1.55,.55,-.1);
+add(rbox(.16,.3,.2,.05,.03),metalM,-1.55,.55,-.1);
+// lens
+cyl(.8,.8,.12,.6,metalM);
+cyl(.62,.62,.06,.69,metalM);
+cyl(.7,.7,1.3,1.3,lensM);
+cyl(.76,.76,.5,1.15,rubM);
+cyl(.74,.74,.28,1.65,rubM);
+cyl(.715,.715,.05,1.82,redM);
+cyl(.64,.6,.2,2.03,lensM);
+const rim=add(new THREE.TorusGeometry(.6,.035,16,64),metalM,0,0,2.13);
+cyl(.34,.34,.02,1.99,S({color:0x2a1250,roughness:.2,metalness:.8,emissive:0x1a0a3a}));
+cyl(.2,.2,.02,1.98,S({color:0x0b1d3a,roughness:.2,metalness:.8,emissive:0x0a1a3a}));
+const dome=add(new THREE.SphereGeometry(1.3,64,16,0,PI*2,0,Math.asin(.55/1.3)),glassM,0,0,.82);dome.rotation.x=PI/2;
+cyl(.1,.1,.06,.67,metalM,.95,.35).rotation.x=PI/2;
+// flash unit on the prism, with glow, light burst and lens-flare star
+const fWin=add(new THREE.PlaneGeometry(.5,.18),new THREE.MeshBasicMaterial({color:0x262a2e,fog:false}),0,1.67,.355);fWin.rotation.x=-.75;fWin.material.color.setScalar(.15);
+const flareT=ctex(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,245,225,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.7)';x.fillRect(60,6,8,116);x.fillRect(6,60,116,8)},1,1);
+const fSpr=new THREE.Sprite(new THREE.SpriteMaterial({map:flareT,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0,fog:false}));
+fSpr.position.set(0,1.8,.5);rig.add(fSpr);
+const fLight=new THREE.PointLight(0xfff4e0,0,16);fLight.position.set(0,2.2,1.4);rig.add(fLight);
+const fl={v:0};
+function fire(){
+  if(rig.visible&&!document.hidden){
+    gsap.timeline().to(fl,{v:1,duration:.05}).to(fl,{v:0,duration:.8,ease:'power2.out'});
+    gsap.fromTo('#pop',{opacity:.14},{opacity:0,duration:.6,ease:'power2.out'});
+  }
+  gsap.delayedCall(4+Math.random()*3,fire);
+}
+if(!reduce)gsap.delayedCall(4.4,fire);
 rig.position.set(0,0,3);scene.add(rig);
 scene.add(new THREE.AmbientLight(0xffffff,.55));
 const dl=new THREE.DirectionalLight(0xffffff,1.2);dl.position.set(3,5,6);scene.add(dl);
 const rl=new THREE.PointLight(0x9cc3b8,1.4,30);rl.position.set(-5,2,0);scene.add(rl);
 let rigX=2.7,rigY=.9,rigK=.75;
-const intro={v:reduce?1:0};if(!reduce)gsap.to(intro,{v:1,duration:1.4,delay:.4,ease:'back.out(1.6)'});
+const intro={v:reduce?1:0};if(!reduce)gsap.to(intro,{v:1,duration:1.4,delay:3.1,ease:'back.out(1.6)'});
 const pg=new THREE.BufferGeometry(),pos=[];
 for(let i=0;i<700;i++)pos.push((Math.random()-.5)*26,(Math.random()-.5)*14,8-Math.random()*70);
 pg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
@@ -203,7 +302,7 @@ function resize(){
   const portrait=aspect<1;cam.aspect=aspect;cam.fov=portrait?72:55;cam.updateProjectionMatrix();
   const s=portrait?.62:1;fx=portrait?1.375:Math.max(2.2,Math.min(1.4*aspect,3.8));swayK=portrait?.25:Math.min(1,(fx-1.75)/1.4);
   frames.forEach(f=>{f.scale.setScalar(s);f.position.x=f.userData.side*fx;f.rotation.y=-f.userData.side*(portrait?.15:.3)});
-  rigX=portrait?0:Math.max(1.6,2.19*aspect);rigY=portrait?2.1:.9;rigK=portrait?.5:.75;
+  rigX=portrait?0:Math.max(1.6,2.19*aspect);rigY=portrait?2.2:.9;rigK=portrait?.55:.85;
 }
 addEventListener('resize',resize);resize();
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
@@ -221,8 +320,9 @@ function loop(){
   cam.rotation.y=-mx*.08;
   rig.visible=prog<.45;
   rig.position.x=rigX+prog*14;rig.position.y=rigY+Math.sin(t*.9)*.12;
-  rig.rotation.y=-.55+mx*.7+Math.sin(t*.5)*.15+prog*6;rig.rotation.x=.12+my*.3;
+  rig.rotation.y=-.8+mx*.4+Math.sin(t*.5)*.1+prog*6;rig.rotation.x=.18+my*.2;rig.rotation.z=-.06;
   rig.scale.setScalar(Math.max(rigK*intro.v,.001));
+  fWin.material.color.setScalar(.15+fl.v*.85);fLight.intensity=fl.v*9;fSpr.material.opacity=fl.v;fSpr.scale.setScalar(.6+fl.v*2.6);
   frames.forEach(f=>{const u=f.userData;f.position.z=u.base;f.position.y=Math.sin(t*.6+u.ph)*.18;f.rotation.x=Math.sin(t*.4+u.ph)*.03});
   renderer.render(scene,cam);requestAnimationFrame(loop);
 }
@@ -230,8 +330,8 @@ loop();
 
 // intro and scroll animations
 if(!reduce){
-  gsap.from('.hero h1 span',{yPercent:110,rotateX:-60,opacity:0,duration:1.4,ease:'expo.out',stagger:.09});
-  gsap.from('.intro',{opacity:0,y:20,duration:1,delay:.9});
+  gsap.from('.hero h1 span',{yPercent:110,rotateX:-60,opacity:0,duration:1.4,ease:'expo.out',stagger:.09,delay:3});
+  gsap.from('.intro',{opacity:0,y:20,duration:1,delay:3.7});
   gsap.to('.hero h1',{scale:1.25,opacity:0,transformOrigin:'left bottom',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.utils.toArray('.rv').forEach(el=>gsap.from(el,{y:60,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 80%'}}));
 }
@@ -244,13 +344,6 @@ gsap.ticker.add(()=>{
   if(best!==cur){cur=best;capT.textContent=TITLES[best];capN.textContent=(best+1)+' of '+N}
 });
 document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
-document.querySelectorAll('.wc canvas').forEach(c=>{c.getContext('2d').drawImage(tex(+c.dataset.i).image,0,0)});
-if(!reduce){
-  gsap.utils.toArray('.wc').forEach((el,i)=>{
-    gsap.from(el,{y:80,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
-    gsap.to(el.querySelector('canvas'),{yPercent:-3*(i+1),ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
-  });
-}
 // nav
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{
   const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth'});
