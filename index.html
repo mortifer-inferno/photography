@@ -42,7 +42,7 @@ section{position:relative;z-index:2;padding:0 5vw}
 footer{position:relative;z-index:2;padding:26px 5vw calc(env(safe-area-inset-bottom,0px) + 26px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:.9rem}
 footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-.wed,.bio{background:var(--bg);padding-top:16vh;padding-bottom:16vh}
+.bio{background:var(--bg);padding-top:16vh;padding-bottom:16vh}
 .split{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;align-items:start;max-width:1500px;margin:0 auto}
 .split h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,6rem);line-height:.95;margin:0;letter-spacing:-.03em}
 .lead{font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.5;margin:0 0 36px;max-width:40ch}
@@ -52,7 +52,18 @@ footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .wlist li{padding:22px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
 .wlist b{font-family:var(--display);font-weight:600;font-size:1.3rem}
 .wlist span{color:var(--mute)}
-@media (max-width:760px){.split{grid-template-columns:1fr;gap:32px}}
+.wed{background:linear-gradient(to bottom,transparent,var(--bg) 22vh);padding-top:28vh;padding-bottom:14vh}
+.wwrap{max-width:1500px;margin:0 auto}
+.wt{font-family:var(--display);font-weight:800;font-size:clamp(3rem,10vw,9rem);line-height:.9;margin:0 0 28px;letter-spacing:-.04em}
+.wed .lead{max-width:46ch;color:var(--ink);margin:0}
+.wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin:9vh 0}
+.wc{margin:0}
+.wc:nth-child(2){margin-top:9vh}
+.wc canvas{width:100%;height:auto;aspect-ratio:4/5;display:block;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.wc figcaption{margin-top:14px;font-family:var(--display);font-weight:600;font-size:1.1rem}
+.wcols{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;border-top:0}
+.wcols li{border-top:1px solid var(--line);border-bottom:0}
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:32px}.wcards,.wcols{grid-template-columns:1fr}.wc:nth-child(2){margin-top:0}}
 @media (max-width:640px){nav{padding-left:18px;padding-right:18px}nav a{font-size:.8rem;margin-left:12px}nav a.logo{font-size:1rem;margin:0}section,footer{padding-left:18px;padding-right:18px}.cue{right:18px}.cap{left:18px}.hero p{font-size:.95rem}.btn{padding:14px 26px}}
 @media (prefers-reduced-motion:reduce){.cue i{animation:none}}
 </style>
@@ -76,17 +87,20 @@ footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 <div class="cap" id="cap"><b id="capT">Golden Hour</b><span id="capN">1 of 8</span></div>
 
 <section class="wed" id="weddings">
-  <div class="split">
-    <h2 class="rv">Wedding photography</h2>
-    <div>
-      <p class="lead rv">A wedding is a long day made of very short moments. Rifas stays close and stays quiet, and photographs the ones you’ll want back: the nervous laugh, the pause before the vows, the dance floor at midnight.</p>
-      <ul class="wlist">
-        <li class="rv"><b>Full-day coverage</b><span>From getting ready to the last dance, in a natural, unposed style.</span></li>
-        <li class="rv"><b>Engagement and pre-wedding shoots</b><span>A relaxed session on location, so you’re comfortable before the big day.</span></li>
-        <li class="rv"><b>Albums and prints</b><span>Hand-edited galleries, printed albums and framed pieces.</span></li>
-      </ul>
-      <a class="btn rv" href="mailto:?subject=Wedding%20photography%20with%20Rifas">Ask about your date</a>
+  <div class="wwrap">
+    <h2 class="rv wt">Wedding<br>photography</h2>
+    <p class="lead rv">A wedding is a long day made of very short moments. Rifas stays close and stays quiet, and photographs the ones you’ll want back: the nervous laugh, the pause before the vows, the dance floor at midnight.</p>
+    <div class="wcards">
+      <figure class="wc"><canvas data-i="1" width="512" height="640"></canvas><figcaption>Vows at Dusk</figcaption></figure>
+      <figure class="wc"><canvas data-i="3" width="512" height="640"></canvas><figcaption>First Dance</figcaption></figure>
+      <figure class="wc"><canvas data-i="5" width="512" height="640"></canvas><figcaption>The Ring</figcaption></figure>
     </div>
+    <ul class="wlist wcols">
+      <li class="rv"><b>Full-day coverage</b><span>From getting ready to the last dance, in a natural, unposed style.</span></li>
+      <li class="rv"><b>Engagement and pre-wedding shoots</b><span>A relaxed session on location, so you’re comfortable before the big day.</span></li>
+      <li class="rv"><b>Albums and prints</b><span>Hand-edited galleries, printed albums and framed pieces.</span></li>
+    </ul>
+    <a class="btn rv" href="mailto:?subject=Wedding%20photography%20with%20Rifas">Ask about your date</a>
   </div>
 </section>
 
@@ -230,6 +244,13 @@ gsap.ticker.add(()=>{
   if(best!==cur){cur=best;capT.textContent=TITLES[best];capN.textContent=(best+1)+' of '+N}
 });
 document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+document.querySelectorAll('.wc canvas').forEach(c=>{c.getContext('2d').drawImage(tex(+c.dataset.i).image,0,0)});
+if(!reduce){
+  gsap.utils.toArray('.wc').forEach((el,i)=>{
+    gsap.from(el,{y:80,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+    gsap.to(el.querySelector('canvas'),{yPercent:-3*(i+1),ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+}
 // nav
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{
   const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth'});
