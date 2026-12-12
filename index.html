@@ -22,7 +22,7 @@ nav a{color:#fff;text-decoration:none;font-size:.95rem;margin-left:28px;cursor:p
 nav .logo{font-family:var(--display);font-weight:800;font-size:1.15rem;margin:0}
 section{position:relative;z-index:2;padding:0 5vw}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,21vw,19rem);line-height:.82;margin:0;letter-spacing:-.04em;display:flex}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,21vw,26rem);line-height:.82;margin:0;letter-spacing:-.04em;display:flex}
 .hero h1 span{display:inline-block;will-change:transform}
 .hero p{max-width:30ch;margin:28px 0 0;color:var(--mute);font-size:1.05rem}
 .cue{position:absolute;right:5vw;bottom:9vh;width:1px;height:90px;background:var(--line);overflow:hidden}
@@ -43,7 +43,7 @@ footer{position:relative;z-index:2;padding:26px 5vw calc(env(safe-area-inset-bot
 footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .wed,.bio{background:var(--bg);padding-top:16vh;padding-bottom:16vh}
-.split{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;align-items:start}
+.split{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;align-items:start;max-width:1500px;margin:0 auto}
 .split h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,6rem);line-height:.95;margin:0;letter-spacing:-.03em}
 .lead{font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.5;margin:0 0 36px;max-width:40ch}
 .bio p{color:var(--mute);max-width:52ch;margin:0 0 18px}
@@ -183,13 +183,13 @@ for(let i=0;i<700;i++)pos.push((Math.random()-.5)*26,(Math.random()-.5)*14,8-Mat
 pg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
 scene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xcfe6df,size:.05,transparent:true,opacity:.55})));
 
-let spread=1,prog=0,mx=0,my=0,aspect=1;
+let spread=1,prog=0,mx=0,my=0,aspect=1,fx=2.5,swayK=1;
 function resize(){
-  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);aspect=w/h;
+  const de=document.documentElement,w=de.clientWidth,h=de.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);aspect=w/h;
   const portrait=aspect<1;cam.aspect=aspect;cam.fov=portrait?72:55;cam.updateProjectionMatrix();
-  spread=portrait?.55:1;const s=portrait?.62:1;
-  frames.forEach(f=>{f.scale.setScalar(s);f.position.x=f.userData.side*2.5*spread;f.rotation.y=-f.userData.side*(portrait?.15:.3)});
-  rigX=portrait?0:2.7;rigY=portrait?2.1:.9;rigK=portrait?.5:.75;
+  const s=portrait?.62:1;fx=portrait?1.375:Math.max(2.2,Math.min(1.4*aspect,3.8));swayK=portrait?.25:Math.min(1,(fx-1.75)/1.4);
+  frames.forEach(f=>{f.scale.setScalar(s);f.position.x=f.userData.side*fx;f.rotation.y=-f.userData.side*(portrait?.15:.3)});
+  rigX=portrait?0:Math.max(1.6,2.19*aspect);rigY=portrait?2.1:.9;rigK=portrait?.5:.75;
 }
 addEventListener('resize',resize);resize();
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
@@ -201,7 +201,7 @@ function loop(){
   const t=clock.getElapsedTime();
   const target=10-prog*58;camZ+=(target-camZ)*.1;
   cam.position.z=camZ;
-  cam.position.x+=(((mx*1.2+Math.sin(prog*Math.PI*3)*.8)*(aspect<1?.25:1))-cam.position.x)*.05;
+  cam.position.x+=(((mx*1.2+Math.sin(prog*Math.PI*3)*.8)*swayK)-cam.position.x)*.05;
   cam.position.y+=((-my*.8)-cam.position.y)*.05;
   cam.rotation.z=Math.sin(prog*Math.PI*2)*.05;
   cam.rotation.y=-mx*.08;
@@ -229,6 +229,7 @@ gsap.ticker.add(()=>{
   let best=0,bd=1e9;frames.forEach((f,i)=>{const d=Math.abs(f.userData.base-(camZ-6));if(d<bd){bd=d;best=i}});
   if(best!==cur){cur=best;capT.textContent=TITLES[best];capN.textContent=(best+1)+' of '+N}
 });
+document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
 // nav
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{
   const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth'});
