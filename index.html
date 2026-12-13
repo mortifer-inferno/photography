@@ -6,6 +6,7 @@
 <meta name="claude:search" content="Portfolio website for a photographer named Rifas, covering weddings, portraits and landscapes. A fixed 3D Three.js scene flies the camera through floating photo frames as you scroll, with GSAP scroll animations. Dark gallery look, like a cinematic photo portfolio or showreel site.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<script>if(matchMedia("(max-width:1023px)").matches)document.documentElement.classList.add("m")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
@@ -87,6 +88,34 @@ footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:3;pointer-events:none}
 #pop{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
 @media (prefers-reduced-motion:reduce){.cue i,.lens .r1,.af{animation:none}}
+
+/* phones: clean, static and professional (no 3D, loader or motion) */
+.mh,.mgal,.himg{display:none}
+.m #loader,.m #pop,.m #gl,.m .cap,.m .cue{display:none}
+.m nav{mix-blend-mode:normal;background:rgba(14,17,18,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.m section+section{border-top:1px solid var(--line)}
+.m .hero{min-height:auto;padding-top:84px;padding-bottom:9vh;justify-content:flex-start;background:radial-gradient(120% 70% at 85% 0%,#1b2528 0,transparent 65%)}
+.m .about{min-height:auto;padding-top:12vh;padding-bottom:12vh}
+.m .about p{font-size:clamp(1.7rem,4vw,2.4rem)}
+.m .work{height:auto;padding-top:12vh;padding-bottom:10vh}
+.m .mh{display:block;font-family:var(--display);font-weight:800;font-size:1.8rem;letter-spacing:-.02em;margin:0 0 28px}
+.m .mgal{display:block;max-width:520px}
+.mtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mtrack::-webkit-scrollbar{display:none}
+.mtrack figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.mtrack canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:2px;background:#15191b}
+.mtrack figcaption{margin-top:12px;font-family:var(--display);font-weight:600;font-size:1rem}
+.mctl{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.mbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.2rem;cursor:pointer;display:grid;place-items:center}
+.mbtn:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.mdots{display:flex;gap:8px}
+.mdots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.mdots i.on{background:var(--ink);transform:scale(1.3)}
+.m .himg{display:block;margin:0 0 26px;max-width:720px}
+.m .himg canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:2px;background:#15191b}
+.m .wed{background:none;padding-top:12vh;padding-bottom:10vh}
+.m .bio{padding-top:12vh;padding-bottom:12vh}
+.m .contact{background:none;min-height:auto;padding-top:12vh;padding-bottom:14vh}
 </style>
 </head>
 <body>
@@ -111,6 +140,7 @@ footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 <nav><a class="logo" data-go="top">Rifas</a><div><a data-go="about">About</a><a data-go="work">Work</a><a data-go="weddings">Weddings</a><a data-go="contact">Contact</a></div></nav>
 
 <section class="hero" id="top">
+  <div class="himg" id="himg"><canvas width="800" height="600" role="img" aria-label="Photograph by Rifas"></canvas></div>
   <h1 aria-label="Rifas"></h1>
   <p class="intro">Photographer. Light, weather and the quiet minute before something happens.</p>
   <div class="cue"><i></i></div>
@@ -120,7 +150,7 @@ footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
   <p class="rv">I photograph places while they are still deciding what to become.<small>Landscapes, streets and portraits, shot on location and edited by hand. Scroll to walk through a few frames.</small></p>
 </section>
 
-<section class="work" id="work"></section>
+<section class="work" id="work"><h2 class="mh">Selected work</h2><div class="mgal" id="mgal"></div></section>
 
 <div class="cap" id="cap"><b id="capT">Golden Hour</b><span id="capN">1 of 8</span></div>
 
@@ -158,15 +188,18 @@ footer a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
   <span>Website by <a href="https://mortifer-inferno.github.io/Portfolio" target="_blank" rel="noopener">MORTIFER</a></span>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>if(!document.documentElement.classList.contains("m"))document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOBILE=document.documentElement.classList.contains('m');
+// switch layout if the window crosses the big-screen breakpoint
+(()=>{const q=matchMedia('(max-width:1023px)'),r=()=>location.reload();q.addEventListener?q.addEventListener('change',r):q.addListener(r)})();
 // camera-style loader: focus, aperture, flash, shutter opens
 const LD=document.getElementById('loader');
-if(reduce){LD.remove()}else{
+if(reduce||MOBILE){LD.remove()}else{
   const de=document.documentElement,pct=document.getElementById('lpct'),lt=document.getElementById('lt'),af=document.querySelector('.af'),lp={v:0};
   de.style.overflow='hidden';scrollTo(0,0);gsap.set('#hex',{svgOrigin:'100 100'});
   gsap.timeline({onComplete:()=>{LD.remove();de.style.overflow='';ScrollTrigger.refresh()}})
@@ -187,7 +220,7 @@ const h1=document.querySelector('.hero h1');
 "RIFAS".split('').forEach(c=>{const s=document.createElement('span');s.textContent=c;h1.appendChild(s)});
 
 // procedural placeholder photos
-function tex(i){
+function art(i){
   const c=document.createElement('canvas');c.width=512;c.height=640;const x=c.getContext('2d');const p=PAL[i];
   let g=x.createLinearGradient(0,0,0,640);g.addColorStop(0,p[0]);g.addColorStop(.65,p[1]);g.addColorStop(1,p[2]);x.fillStyle=g;x.fillRect(0,0,512,640);
   x.fillStyle=p[2];x.globalAlpha=.9;x.beginPath();x.arc(120+i*45%300,230,48+i*3,0,7);x.fill();x.globalAlpha=1;
@@ -197,10 +230,41 @@ function tex(i){
     x.lineTo(512,640);x.fill();
   }
   for(let n=0;n<4000;n++){x.fillStyle=`rgba(255,255,255,${Math.random()*.07})`;x.fillRect(Math.random()*512,Math.random()*640,1.5,1.5)}
-  const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;
+  return c;
 }
+function tex(i){const t=new THREE.CanvasTexture(art(i));t.anisotropy=4;return t}
 
-// scene
+// phones: hero photo and an auto-sliding gallery with buttons (no 3D)
+if(MOBILE){
+  const hc=document.querySelector('#himg canvas'),hx=hc.getContext('2d');
+  hx.drawImage(art(1),0,150,512,384,0,0,800,600);
+  const hi=new Image();hi.onload=()=>hx.drawImage(hi,0,0,800,600);hi.src='https://picsum.photos/seed/rifas-hero/900/675';
+  const mg=document.getElementById('mgal'),tr=document.createElement('div');tr.className='mtrack';
+  TITLES.forEach((t,i)=>{
+    const f=document.createElement('figure'),c=document.createElement('canvas'),cp=document.createElement('figcaption');
+    c.width=512;c.height=640;c.setAttribute('role','img');c.setAttribute('aria-label',t);
+    const x=c.getContext('2d');x.drawImage(art(i),0,0);
+    const im=new Image();im.onload=()=>x.drawImage(im,0,0,512,640);im.src='https://picsum.photos/seed/rifas'+(i+7)+'/600/750';
+    cp.textContent=t;f.append(c,cp);tr.appendChild(f);
+  });
+  const ctl=document.createElement('div');ctl.className='mctl';
+  const mk=(l,d)=>{const b=document.createElement('button');b.type='button';b.className='mbtn';b.setAttribute('aria-label',l);b.innerHTML=d;return b};
+  const pv=mk('Previous photo','&#8592;'),nx=mk('Next photo','&#8594;'),dots=document.createElement('div');dots.className='mdots';
+  TITLES.forEach(()=>dots.appendChild(document.createElement('i')));
+  ctl.append(pv,dots,nx);mg.append(tr,ctl);
+  let cur=0,timer;
+  const step=()=>tr.clientWidth+14;
+  const mark=()=>Array.prototype.forEach.call(dots.children,(d,i)=>d.classList.toggle('on',i===cur));
+  const go=n=>{cur=(n+TITLES.length)%TITLES.length;tr.scrollTo({left:cur*step(),behavior:reduce?'auto':'smooth'});mark()};
+  const stop=()=>clearInterval(timer),start=()=>{stop();if(!reduce)timer=setInterval(()=>go(cur+1),4000)};
+  tr.addEventListener('scroll',()=>{const n=Math.round(tr.scrollLeft/step());if(n!==cur){cur=n;mark()}},{passive:true});
+  pv.addEventListener('click',()=>{go(cur-1);start()});nx.addEventListener('click',()=>{go(cur+1);start()});
+  tr.addEventListener('touchstart',stop,{passive:true});tr.addEventListener('touchend',start,{passive:true});
+  new IntersectionObserver(e=>{e[0].isIntersecting?start():stop()},{threshold:.3}).observe(mg);
+  mark();
+}
+// scene (desktop only)
+if(!MOBILE){
 const canvas=document.getElementById('gl');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -343,6 +407,7 @@ gsap.ticker.add(()=>{
   let best=0,bd=1e9;frames.forEach((f,i)=>{const d=Math.abs(f.userData.base-(camZ-6));if(d<bd){bd=d;best=i}});
   if(best!==cur){cur=best;capT.textContent=TITLES[best];capN.textContent=(best+1)+' of '+N}
 });
+}
 document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
 // nav
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{
